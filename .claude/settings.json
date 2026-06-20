@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import sys,json,subprocess; d=json.load(sys.stdin); f=d.get('tool_input',{}).get('file_path',''); f.endswith('.py') and subprocess.run(['python','-m','ruff','check','--fix',f])\"",
+            "timeout": 30,
+            "statusMessage": "ruff でコードをチェック中..."
+          }
+        ]
+      }
+    ]
+  }
+}
